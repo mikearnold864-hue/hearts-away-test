@@ -504,7 +504,7 @@ const LOOK=[['#A3122A','#3FE0C5','#26121A'],['#0F6B46','#F4C95D','#16181D'],['#7
 const name=c=>`${LONG[RK[c%13]]||RK[c%13]} of ${SN[c/13|0]}`,minus=n=>String(n).replace('-','−'),plus=n=>(n>=0?'+':'')+minus(n);
 const inner=c=>`<span>${RK[c%13]}</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${PATH[c/13|0]}"/></svg>`;
 const sty=c=>{const s=STYLE[A.cards];return`--k:${s.k[c/13|0]};--b:${s.b};--e:${s.e};--v:${s.v}`},bg1=()=>STYLE[A.cards].big?' big1':'';
-const ORD=[0,1,3,2],sorted=h=>h.slice().sort((a,b)=>ORD.indexOf(a/13|0)-ORD.indexOf(b/13|0)||a-b);
+const ORD=[0,1,3,2],sorted=h=>h.slice().sort((a,b)=>ORD.indexOf(a/13|0)-ORD.indexOf(b/13|0)||b-a);/* HILO: hands always read high to low */
 const save=()=>{A.paused=view=='pause'||view=='reset';try{
   if(document.hidden&&last&&localStorage.getItem(KEY)!==last)return; // another tab has newer results: leave them alone
   last=JSON.stringify(pack());localStorage.setItem(KEY,last);if(A.L)localStorage.setItem(BOOK,JSON.stringify({name:A.name,me:A.me,L:A.L}))}catch(e){}};
